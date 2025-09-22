@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Website</title>
+</head>
+<body>
+
+  <header>
+    <nav id="menu"></nav>
+  </header>
+
+  <main>
+    <h1>Καλώς ήρθατε!</h1>
+    <p>Αυτό είναι ένα demo site με διαχείριση μενού μέσω GitHub & Netlify CMS.</p>
+  </main>
+
+  <script>
+    // Φορτώνουμε το menu από τα YAML αρχεία που δημιουργεί το Netlify CMS
+    fetch('/_data/menu.json')
+      .then(res => res.json())
+      .then(menu => {
+        const nav = document.getElementById('menu');
+        menu.forEach(item => {
+          const link = document.createElement('a');
+          link.href = item.link;
+          link.textContent = item.title;
+          link.style.marginRight = '15px';
+          nav.appendChild(link);
+        });
+      })
+      .catch(err => console.log('Menu load error:', err));
+  </script>
+
+</body>
+</html>
